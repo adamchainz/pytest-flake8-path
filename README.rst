@@ -147,14 +147,10 @@ Use a triple quoted multi-line string, with an initial backslash to prevent a bl
 .. code-block:: python
 
     def test_multi_line(flake8_path):
-        (flake8_path / "example.py").write_text(
-            dedent(
-                """\
+        (flake8_path / "example.py").write_text(dedent("""\
                 x  = 1
                 y  = 2
-                """
-            )
-        )
+                """))
 
         result = flake8_path.run_flake8()
 
@@ -173,14 +169,10 @@ Write a ``setup.cfg`` file to configure flake8 before running it:
 .. code-block:: python
 
     def test_with_setup_cfg(flake8_path):
-        (flake8_path / "setup.cfg").write_text(
-            dedent(
-                """\
+        (flake8_path / "setup.cfg").write_text(dedent("""\
                 [flake8]
                 ignore = E221
-                """
-            )
-        )
+                """))
         (flake8_path / "example.py").write_text("x  = 1\n")
 
         result = flake8_path.run_flake8()
